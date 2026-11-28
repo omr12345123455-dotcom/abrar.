@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أبرار.. يا قلبي 🤍</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #241429, #09070f 78%);
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.22;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.9);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.25;
+      }
+      80% {
+        opacity: 0.25;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      background: rgba(23, 19, 36, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 26px;
+      padding: 30px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: #fecdd3;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.95rem;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .intro-text {
+      color: #cbd5e1;
+      line-height: 1.9;
+      font-size: 1.04rem;
+      margin-bottom: 22px;
+    }
+
+    .message-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: right;
+      margin-bottom: 22px;
+    }
+
+    .message-box p {
+      color: #f1f5f9;
+      line-height: 2;
+      font-size: 1.02rem;
+      margin-bottom: 14px;
+    }
+
+    .message-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .actions-area {
+      position: relative;
+      min-height: 130px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary,
+    .btn-yes {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(225, 29, 72, 0.35);
+    }
+
+    .btn-no {
+      background: rgba(148, 163, 184, 0.18);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      position: relative;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      margin-top: 14px;
+    }
+
+    .finale-stage {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #100c1a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #finaleCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .finale-reveal {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+    }
+
+    .finale-reveal.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .abrar-title {
+      font-size: 3.2rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: #fda4af;
+      text-shadow: 0 0 28px rgba(251, 113, 133, 0.75);
+      animation: glowBeat 1.5s infinite alternate;
+    }
+
+    .iloveyou-sub {
+      margin-top: 8px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-shadow: 0 0 16px rgba(244, 63, 94, 0.65);
+    }
+
+    .final-note {
+      color: #fecdd3;
+      font-size: 1.03rem;
+      margin-top: 14px;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .final-note.show {
+      opacity: 1;
+    }
+
+    @keyframes glowBeat {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.06);
+      }
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <main class="card">
+    <section class="step active" id="step1">
+      <div class="badge">رسالة خاصة لكِ</div>
+      <h1>أبرار يا قلبي 🤍</h1>
+      <p class="intro-text">
+        أدري ممكن أكون زعّلتك وضايقتك.. بس والله ما هو قصدي.
+        أبيكِ تقرين هالكلمتين على مهلك قبل أي شيء.
+      </p>
+      <button class="btn btn-primary" onclick="goToStep(2)">افتحي الرسالة</button>
+    </section>
+
+    <section class="step" id="step2">
+      <div class="badge">من قلبي لكِ</div>
+      <h2>اسمعيني يا عيوني..</h2>
+      <div class="message-box">
+        <p>
+          أبرار يا قلبي، أنا أدري ممكن أكون زعّلتك وضايقتك، بس ما هو قصدي.
+          يا عيوني أنتِ عندي بالدنيا كلها، ولا أحب وقتي بدونك، ولا أقدر أشوفك زعلانة.
+        </p>
+        <p>
+          وممكن تقولي "ما زعلت"، بس أنا أدري إنك زعلانة وأنا ما أقصد، وإن شاء الله ما عاد بزعّلك، بحاول أنتبه لتصرفاتي معك.
+        </p>
+        <p>
+          وترا أنتِ شيء كبيييير عندي، وما في بقلبي غيرك، وأنا ما أشوف غيرك يا أبرار.
+          أنا أحبك، والله أحبك، صح تصرفاتي مرات تكون زفت بس اعذريني وحقك عليّ 🤍
+        </p>
+      </div>
+      <button class="btn btn-primary" onclick="goToStep(3)">كمّلي للآخر</button>
+    </section>
+
+    <section class="step" id="step3">
+      <div class="badge">لحظة الحقيقة</div>
+      <h2>سامحتيني يا أبرار؟ 🤍</h2>
+      <p class="intro-text">اوعدك أحاول أكون أحسن وأنتبه لتصرفاتي دايمًا.</p>
+
+      <div class="actions-area" id="actionsArea">
+        <button class="btn btn-yes" onclick="forgiveMe()">أيوه سامحتك 🤍</button>
+        <button class="btn btn-no" id="noBtn" onmouseover="moveNoButton()" ontouchstart="moveNoButton()">لسا زعلانة</button>
+      </div>
+    </section>
+
+    <section class="step" id="step4">
+      <div class="finale-stage">
+        <canvas id="finaleCanvas"></canvas>
+        <div class="finale-reveal" id="finaleReveal">
+          <div class="abrar-title">ABRAR</div>
+          <div class="iloveyou-sub">I love you 🤍</div>
+        </div>
+      </div>
+      <p class="final-note" id="finalNote">
+        أنتِ عندي بالدنيا كلها.. وما في بقلبي غيرك يا أبرار 🤍
+      </p>
+      <button class="btn btn-ghost" onclick="restartExperience()">إعادة من البداية</button>
+    </section>
+  </main>
+
+  <script>
+    let animId = null;
+
+    function goToStep(stepNum) {
+      const steps = document.querySelectorAll(".step");
+      for (let i = 0; i < steps.length; i++) {
+        steps[i].classList.remove("active");
+      }
+      const current = document.getElementById("step" + stepNum);
+      if (current) {
+        current.classList.add("active");
+      }
+    }
+
+    function moveNoButton() {
+      const noBtn = document.getElementById("noBtn");
+      const area = document.getElementById("actionsArea");
+      if (!noBtn || !area) return;
+
+      const maxX = Math.max(20, area.clientWidth - noBtn.clientWidth - 20);
+      const maxY = Math.max(20, area.clientHeight - noBtn.clientHeight - 20);
+
+      const x = Math.floor(Math.random() * maxX) - maxX / 2;
+      const y = Math.floor(Math.random() * maxY) - maxY / 2;
+
+      noBtn.style.transform = "translate(" + x + "px, " + y + "px)";
+    }
+
+    function forgiveMe() {
+      goToStep(4);
+      runFinale();
+    }
+
+    function restartExperience() {
+      if (animId) {
+        cancelAnimationFrame(animId);
+      }
+      const reveal = document.getElementById("finaleReveal");
+      const note = document.getElementById("finalNote");
+      if (reveal) reveal.classList.remove("show");
+      if (note) note.classList.remove("show");
+      goToStep(1);
+    }
+
+    function runFinale() {
+      const canvas = document.getElementById("finaleCanvas");
+      const reveal = document.getElementById("finaleReveal");
+      const note = document.getElementById("finalNote");
+      if (!canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      const width = canvas.clientWidth || 420;
+      const height = canvas.clientHeight || 360;
+      canvas.width = width;
+      canvas.height = height;
+
+      const cx = width / 2;
+      const cy = height / 2 + 8;
+
+      if (reveal) reveal.classList.remove("show");
+      if (note) note.classList.remove("show");
+
+      const points = [];
+      const scales = [5.5, 7.5, 9.5, 11.2];
+      const countPerRing = 44;
+
+      for (let s = 0; s < scales.length; s++) {
+        const sc = scales[s];
+        for (let i = 0; i < countPerRing; i++) {
+          const t = (i * Math.PI * 2) / countPerRing;
+          const hx = 16 * Math.pow(Math.sin(t), 3);
+          const hy = -(
+            13 * Math.cos(t) -
+            5 * Math.cos(2 * t) -
+            2 * Math.cos(3 * t) -
+            Math.cos(4 * t)
+          );
+
+          const tx = cx + hx * sc;
+          const ty = cy + hy * sc;
+          const angleOut = Math.atan2(ty - cy, tx - cx) + (Math.random() - 0.5) * 0.5;
+          const speed = 2.5 + Math.random() * 5;
+
+          points.push({
+            x: tx,
+            y: ty,
+            vx: Math.cos(angleOut) * speed,
+            vy: Math.sin(angleOut) * speed,
+            alpha: 1
+          });
+        }
+      }
+
+      let drawn = 0;
+      let phase = "draw";
+      let holdTicks = 0;
+
+      function frame() {
+        ctx.clearRect(0, 0, width, height);
+
+        if (phase === "draw") {
+          drawn += 5;
+          if (drawn >= points.length) {
+            drawn = points.length;
+            phase = "hold";
+          }
+
+          ctx.font = "bold 9px Arial";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "rgba(255, 165, 185, 0.88)";
+
+          for (let i = 0; i < drawn; i++) {
+            ctx.fillText("I love you", points[i].x, points[i].y);
+          }
+        } else if (phase === "hold") {
+          holdTicks++;
+          ctx.font = "bold 9px Arial";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "rgba(255, 180, 200, 0.95)";
+
+          for (let i = 0; i < points.length; i++) {
+            ctx.fillText("I love you", points[i].x, points[i].y);
+          }
+
+          if (holdTicks > 35) {
+            phase = "explode";
+            setTimeout(function () {
+              if (reveal) reveal.classList.add("show");
+              if (note) note.classList.add("show");
+            }, 250);
+          }
+        } else if (phase === "explode") {
+          let alive = 0;
+          ctx.font = "bold 9px Arial";
+          ctx.textAlign = "center";
+
+          for (let i = 0; i < points.length; i++) {
+            const p = points[i];
+            if (p.alpha > 0.02) {
+              alive++;
+              p.x += p.vx;
+              p.y += p.vy;
+              p.alpha *= 0.95;
+              ctx.fillStyle = "rgba(255, 160, 185, " + p.alpha + ")";
+              ctx.fillText("I love you", p.x, p.y);
+            }
+          }
+
+          if (alive === 0) {
+            return;
+          }
+        }
+
+        animId = requestAnimationFrame(frame);
+      }
+
+      if (animId) cancelAnimationFrame(animId);
+      frame();
+    }
+
+    function addBgHeart() {
+      const bg = document.getElementById("heartsBg");
+      if (!bg) return;
+
+      const span = document.createElement("span");
+      span.className = "floating-heart";
+      span.textContent = "🤍";
+      span.style.left = Math.floor(Math.random() * 100) + "%";
+      span.style.fontSize = (14 + Math.floor(Math.random() * 16)) + "px";
+      const dur = 6 + Math.floor(Math.random() * 5);
+      span.style.animationDuration = dur + "s";
+
+      bg.appendChild(span);
+      setTimeout(function () {
+        span.remove();
+      }, dur * 1000);
+    }
+
+    setInterval(addBgHeart, 1000);
+  </script>
+</body>
+</html>
